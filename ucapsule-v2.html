@@ -7902,6 +7902,7 @@ async function ucSave(pending, method) {
       share_token: token, answer_hash: hash, ...extra,
     });
     if (error) throw new Error("Không thể lưu hộp ký ức, vui lòng thử lại.");
+    ucNotifyOwner("U-Capsule: Có hộp ký ức mới", `Mã: ${trackingCode}\nGói: ${d.plan}\nGiá: ${price}\nNgười gửi: ${d.senderName} (${d.senderEmail})\nNgười nhận: ${d.isSelfRecipient ? "chính người gửi" : `${d.recipientName} (${d.recipientEmail})`}\nNgày mở: ${d.unlockDate}\nLời nhắn: ${d.message}`);
   }
   ucRemember({ token, trackingCode, recipient, category: d.category, unlockDate: d.unlockDate, locked: !!d.lockOn, theme: d.theme });
 }
