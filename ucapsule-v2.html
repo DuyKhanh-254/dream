@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>U-Capsule - Hộp Thư Ký Ức Thời Số</title>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap">
 <script>
 /* ĐIỀN CẤU HÌNH Ở ĐÂY. Để trống = bản thử, dữ liệu chỉ lưu trong trình duyệt. */
@@ -35,6 +35,22 @@ window.UCAPSULE_CONFIG = {
 .uc-rain i{position:absolute;top:-40px;font-style:normal;font-size:20px;animation:uc-fall linear both}
 @keyframes uc-fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.uc-rain{display:none}}
+.uc-paper.uc-layout-cute{border:3px dashed #ddd6fe}
+.uc-paper.uc-layout-elegant{border:1px solid #e8c88a;font-family:'Playfair Display',serif}
+.uc-paper.uc-layout-elegant h1{font-family:'Playfair Display',serif;font-style:italic}
+.uc-paper.uc-layout-minimal{border:1px solid #eee;box-shadow:0 10px 30px -15px #0004}
+.uc-stickers{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+.uc-stickers span{position:absolute;font-size:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
+.uc-sticker-pick{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid #ddd6fe;background:#fff;font-size:20px;cursor:pointer}
+.uc-sticker-pick.uc-on{background:#ede9fe;border-color:#6d28d9;box-shadow:inset 0 0 0 2px #6d28d9}
+.uc-preview{position:relative;border-radius:26px;padding:22px 16px}
+.uc-preview-card{position:relative;background:#fff;border-radius:18px;padding:22px 18px;text-align:center}
+.uc-preview-card h3{font-family:Quicksand,sans-serif;font-size:19px;font-weight:700;margin:0 0 6px}
+.uc-preview-card.uc-layout-elegant{font-family:'Playfair Display',serif;border:1px solid #e8c88a}
+.uc-preview-card.uc-layout-elegant h3{font-family:'Playfair Display',serif;font-style:italic}
+.uc-preview-card.uc-layout-cute{border:3px dashed #ddd6fe}
+.uc-preview-card.uc-layout-minimal{border:1px solid #eee}
+.uc-preview-msg{font-size:13px;color:#6b5b8c;white-space:pre-wrap;margin:0;max-height:66px;overflow:hidden}
 .uc-shelf{max-width:1100px;margin:0 auto;padding:80px 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff}
 .uc-shelf h2{font-family:Quicksand,sans-serif;font-size:36px;font-weight:700}
 .uc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;width:100%}
@@ -6487,7 +6503,7 @@ function Sv({ voiceFile: a, mediaFile: r, onVoiceChange: s, onMediaChange: o, er
 } }, v = m || l; return u.jsxs("div", { className: "grid gap-5 md:grid-cols-2", children: [u.jsxs("div", { className: "flex flex-col gap-3 rounded-3xl border border-primary-100 bg-white/70 p-5", children: [u.jsxs("div", { className: "flex items-center gap-2 text-sm font-bold text-ink", children: [u.jsx(Oh, { className: "h-4 w-4 text-primary-600" }), "Tin nhắn thoại"] }), u.jsx(jv, { onRecorded: k => y(k, s) }), u.jsxs("div", { className: "flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-ink-muted", children: [u.jsx("span", { className: "h-px flex-1 bg-primary-100" }), "hoặc", u.jsx("span", { className: "h-px flex-1 bg-primary-100" })] }), u.jsxs("button", { type: "button", onClick: () => d.current?.click(), className: "flex items-center justify-center gap-2 rounded-2xl border border-dashed border-primary-300 px-4 py-3 text-sm font-semibold text-primary-700 transition hover:bg-primary-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200", children: [u.jsx(Dd, { className: "h-4 w-4" }), "Tải lên tệp âm thanh"] }), u.jsx("input", { ref: d, type: "file", accept: "audio/*", className: "hidden", onChange: k => { y(k.target.files?.[0], s), k.target.value = ""; } }), a && u.jsx(_h, { file: a, onRemove: () => s(null) })] }), u.jsxs("div", { className: "flex flex-col gap-3 rounded-3xl border border-primary-100 bg-white/70 p-5", children: [u.jsxs("div", { className: "flex items-center gap-2 text-sm font-bold text-ink", children: [u.jsx(Mm, { className: "h-4 w-4 text-primary-600" }), "Ảnh hoặc video"] }), u.jsxs("button", { type: "button", onClick: () => f.current?.click(), className: "flex flex-1 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-primary-300 px-4 py-8 text-center transition hover:bg-primary-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200", children: [u.jsx(Dd, { className: "h-6 w-6 text-primary-600" }), u.jsx("span", { className: "text-sm font-semibold text-primary-700", children: "Chọn ảnh Polaroid hoặc video" }), u.jsx("span", { className: "text-xs text-ink-muted", children: "Tối đa 100 MB mỗi tệp" })] }), u.jsx("input", { ref: f, type: "file", accept: "image/*,video/*", className: "hidden", onChange: k => { y(k.target.files?.[0], o), k.target.value = ""; } }), r && u.jsx(_h, { file: r, onRemove: () => o(null) })] }), v && u.jsx("p", { className: "text-sm text-rose-600 md:col-span-2", children: v })] }); }
 function vs({ index: a, title: r }) { return u.jsxs("div", { className: "flex items-center gap-3", children: [u.jsx("span", { className: "flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 font-display text-sm font-bold text-primary-700", children: a }), u.jsx("h3", { className: "font-display text-lg font-bold text-ink", children: r })] }); }
 function jh({ selected: a, onClick: r, icon: s, label: o }) { return u.jsxs("button", { type: "button", onClick: r, "aria-pressed": a, className: `flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200 ${a ? "border-primary-600 bg-primary-600 text-white shadow-glow-violet" : "border-primary-100 bg-white text-ink-soft hover:border-primary-300"}`, children: [u.jsx(s, { className: "h-4 w-4" }), o] }); }
-function bv({ initialPlan: a, initialUnlockDate: r, onSubmit: s }) { const [o, l] = F.useState({ plan: a, senderName: "", senderEmail: "", senderPhone: "", isSelfRecipient: !0, recipientName: "", recipientEmail: "", recipientPhone: "", physicalDelivery: !1, deliveryAddress: "", unlockDate: r, message: "", voiceFile: null, mediaFile: null, category: "friend", theme: "galaxy", effect: "confetti", lockOn: !1, lockQuestion: "", lockAnswer: "", qrCard: !1, greeting: "" }), [d, f] = F.useState(null), [m, g] = F.useState(!1), y = (C, T) => { l(R => ({ ...R, [C]: T })), f(null); }, v = Hn(o.plan), k = o.plan === "eternal", E = async (C) => { C.preventDefault(); const T = { ...o, physicalDelivery: k && o.physicalDelivery }, R = $y(T) || ucValidate(T); if (R) {
+function bv({ initialPlan: a, initialUnlockDate: r, onSubmit: s }) { const [o, l] = F.useState({ plan: a, senderName: "", senderEmail: "", senderPhone: "", isSelfRecipient: !0, recipientName: "", recipientEmail: "", recipientPhone: "", physicalDelivery: !1, deliveryAddress: "", unlockDate: r, message: "", voiceFile: null, mediaFile: null, category: "friend", theme: "galaxy", effect: "confetti", lockOn: !1, lockQuestion: "", lockAnswer: "", qrCard: !1, greeting: "", layout: "cute", stickers: [] }), [d, f] = F.useState(null), [m, g] = F.useState(!1), y = (C, T) => { l(R => ({ ...R, [C]: T })), f(null); }, v = Hn(o.plan), k = o.plan === "eternal", E = async (C) => { C.preventDefault(); const T = { ...o, physicalDelivery: k && o.physicalDelivery }, R = $y(T) || ucValidate(T); if (R) {
     f(R);
     return;
 } g(!0); try {
@@ -6533,7 +6549,7 @@ catch (g) {
 finally {
     o(!1);
 } }; return u.jsxs("div", { className: "relative overflow-hidden", children: [u.jsx("div", { "aria-hidden": "true", className: "pointer-events-none absolute inset-0 overflow-hidden", children: f.map(g => u.jsx("span", { className: "absolute top-0 animate-confetti-fall", style: { left: g.left, width: g.size, height: g.size * 1.6, backgroundColor: g.color, animationDelay: g.delay, animationDuration: g.duration, animationIterationCount: 1, animationFillMode: "both", borderRadius: g.round ? "9999px" : "2px" } }, g.id)) }), u.jsxs("div", { className: "relative flex flex-col items-center gap-6 text-center", children: [u.jsx("span", { className: "flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-accent-400 text-white shadow-glow animate-glow-pulse", children: u.jsx(Km, { className: "h-9 w-9" }) }), u.jsxs("div", { className: "flex flex-col gap-2", children: [u.jsx("h3", { className: "font-display text-2xl font-bold text-ink sm:text-3xl", children: "Hộp ký ức đã được niêm phong!" }), u.jsx("p", { className: "text-ink-soft", children: "Chúng tôi đã ghi nhận ký ức của bạn. Hãy giữ mã dưới đây để tra cứu." })] }), u.jsxs("div", { className: "w-full rounded-3xl border border-primary-100 bg-gradient-to-b from-white to-primary-50 p-6 shadow-glass", children: [u.jsx("p", { className: "text-xs font-bold uppercase tracking-[0.2em] text-ink-muted", children: "Mã theo dõi niêm phong" }), u.jsxs("p", { className: "mt-2 font-display text-3xl font-bold tracking-wide text-primary-700 sm:text-4xl", children: ["#", a.trackingCode] }), u.jsxs("p", { className: "mt-3 text-sm text-ink-soft", children: ["Mở vào ngày ", u.jsx("span", { className: "font-bold text-ink", children: ot(a.unlockDate) }), " cho ", a.recipientName] })] }), u.jsxs("div", { className: "flex w-full items-start gap-3 rounded-2xl bg-accent-50 px-4 py-3 text-left text-sm text-ink-soft", children: [u.jsx(zm, { className: "mt-0.5 h-5 w-5 shrink-0 text-accent-600" }), u.jsx("p", { children: a.requiresTransfer ? `Sau khi nhận được chuyển khoản, email xác nhận sẽ được gửi tới ${a.senderEmail}.` : `Email xác nhận sẽ được gửi tới ${a.senderEmail}.` })] }), u.jsx(UCShare, { capsule: a }), l && u.jsx("p", { role: "alert", className: "w-full rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700", children: l }), u.jsxs("div", { className: "flex w-full flex-col gap-3 sm:flex-row", children: [u.jsxs("button", { type: "button", onClick: m, disabled: s, className: "btn-glow flex-1 py-3.5", children: [s ? u.jsx(St, { className: "h-5 w-5 animate-spin" }) : u.jsx(El, { className: "h-5 w-5" }), "Tải Thẻ Ký Ức (Digital Polaroid Card)"] }), u.jsx("button", { type: "button", onClick: r, className: "btn-ghost flex-1 py-3.5", children: "Đóng" })] })] })] }); }
-function Nh(a, r) { return { trackingCode: a.trackingCode, recipientName: nf(a.draft), senderEmail: a.draft.senderEmail.trim(), unlockDate: a.draft.unlockDate, planName: Hn(a.draft.plan).name, requiresTransfer: r, token: a.token, recipient: nf(a.draft), category: a.draft.category, theme: a.draft.theme, greeting: a.draft.greeting.trim(), qrCard: a.draft.qrCard, locked: a.draft.lockOn }; }
+function Nh(a, r) { return { trackingCode: a.trackingCode, recipientName: nf(a.draft), senderEmail: a.draft.senderEmail.trim(), unlockDate: a.draft.unlockDate, planName: Hn(a.draft.plan).name, requiresTransfer: r, token: a.token, recipient: nf(a.draft), category: a.draft.category, theme: a.draft.theme, greeting: a.draft.greeting.trim(), qrCard: a.draft.qrCard, locked: a.draft.lockOn, layout: a.draft.layout, stickers: a.draft.stickers }; }
 function Ov() { const [a, r] = F.useState(!1), [s, o] = F.useState({ plan: "youth", unlockDate: ph() }), [l, d] = F.useState(null), [f, m] = F.useState(null), g = F.useCallback((T = "youth", R = ph()) => { o({ plan: T, unlockDate: R }), r(!0); }, []), y = F.useCallback(() => r(!1), []), v = F.useCallback(() => d(null), []), k = F.useCallback(() => m(null), []), E = async (T) => { const { trackingCode: R, transferCode: $ } = Ry(), K = { trackingCode: R, transferCode: $, draft: T, price: ucPrice(T), token: ucToken() }; if (K.price > 0) {
     r(!1), d(K);
     return;
@@ -7825,6 +7841,17 @@ const UC_EFFECTS = [
   { id: "stars", name: "Sao rơi", price: 5000, chars: ["✦", "⭐", "✨"] },
   { id: "petals", name: "Hoa rơi", price: 5000, chars: ["🌸", "🌺", "🌷"] },
 ];
+const UC_LAYOUTS = [
+  { id: "cute", name: "Dễ thương", desc: "Khung bo tròn, viền nét đứt nhẹ nhàng" },
+  { id: "elegant", name: "Thanh lịch", desc: "Khung mỏng viền vàng, chữ serif sang trọng" },
+  { id: "minimal", name: "Tối giản", desc: "Sạch sẽ, không hoa văn" },
+];
+const UC_STICKERS = ["💗", "✨", "🌸", "🎈", "🌙", "⭐", "🍀", "🎀", "🧸", "🌈", "🕊️", "🎉", "🌻", "🫶", "🦋", "☕"];
+const UC_STICKER_SPOTS = [
+  { top: "4%", left: "5%" }, { top: "4%", right: "5%" },
+  { top: "44%", left: "2%" }, { top: "44%", right: "2%" },
+  { bottom: "5%", left: "8%" }, { bottom: "5%", right: "8%" },
+];
 const ucFind = (list, id) => list.find((x) => x.id === id) || list[0];
 
 const ucPrice = (d) =>
@@ -7880,6 +7907,7 @@ async function ucSave(pending, method) {
   const extra = {
     category: d.category, theme: d.theme, effect: d.effect, greeting: d.greeting.trim() || null,
     qr_card: d.qrCard, lock_question: d.lockOn ? d.lockQuestion.trim() : null,
+    layout: d.layout, stickers: d.stickers && d.stickers.length ? d.stickers : null,
   };
   const recipient = nf(d);
   if (UC_DEMO) {
@@ -7972,6 +8000,13 @@ async function ucDrawCard(canvas, c) {
     x.beginPath(); x.arc((i * 397) % 1080, (i * 631) % 1500, 1 + (i % 4), 0, 7); x.fill();
   }
   x.fillStyle = "#fff"; Sh(x, 90, 100, 900, 1300, 48); x.fill();
+  if (c.layout === "cute") { x.save(); x.setLineDash([14, 10]); x.lineWidth = 6; x.strokeStyle = "#ddd6fe"; Sh(x, 90, 100, 900, 1300, 48); x.stroke(); x.restore(); }
+  else if (c.layout === "elegant") { x.save(); x.lineWidth = 3; x.strokeStyle = "#e8c88a"; Sh(x, 90, 100, 900, 1300, 48); x.stroke(); x.restore(); }
+  if (c.stickers && c.stickers.length) {
+    x.save(); x.font = "54px sans-serif"; x.textAlign = "center";
+    [[170, 190], [910, 190], [170, 1330], [910, 1330], [170, 760], [910, 760]].forEach((p, i) => { if (c.stickers[i]) x.fillText(c.stickers[i], p[0], p[1]); });
+    x.restore();
+  }
   x.textAlign = "center"; x.fillStyle = t.ink;
   x.font = "700 60px Quicksand, sans-serif"; x.fillText("U-Capsule", 540, 205);
   x.font = '500 32px "Be Vietnam Pro", sans-serif'; x.fillText(`${cat.icon} ${cat.name}`, 540, 265);
@@ -8008,6 +8043,11 @@ function UCShare({ capsule: c }) {
 }
 
 /* ---------- Phần tuỳ chỉnh trong form ---------- */
+function UCStickers({ stickers }) {
+  if (!stickers || !stickers.length) return null;
+  return h("div", { className: "uc-stickers", "aria-hidden": true }, stickers.slice(0, 6).map((s, i) =>
+    h("span", { key: i, style: UC_STICKER_SPOTS[i % UC_STICKER_SPOTS.length] }, s)));
+}
 const ucMoney = (n) => (n ? `+${Kt(n)}` : "Miễn phí");
 function UCOptions({ draft: d, set }) {
   const chips = (list, key, showPrice) => h("div", { className: "uc-row", role: "radiogroup" }, list.map((it) =>
@@ -8020,11 +8060,32 @@ function UCOptions({ draft: d, set }) {
   const toggle = (key, title, desc) => h("label", { className: "uc-toggle" },
     h("input", { type: "checkbox", checked: d[key], onChange: (e) => set(key, e.target.checked) }),
     h("span", null, h("b", null, title), h("br"), h("small", null, desc)));
+  const stickers = d.stickers || [];
+  const toggleSticker = (em) => stickers.includes(em)
+    ? set("stickers", stickers.filter((s) => s !== em))
+    : stickers.length < 6 && set("stickers", [...stickers, em]);
+  const theme = ucFind(UC_THEMES, d.theme), layout = ucFind(UC_LAYOUTS, d.layout), cat = ucFind(UC_CATS, d.category);
   return h("section", { className: "uc-col" },
     h(vs, { index: 6, title: "Cá nhân hoá" }),
     h("p", { className: "uc-label" }, "Phân loại kỷ niệm"), chips(UC_CATS, "category"),
     h("p", { className: "uc-label" }, "Giao diện thư và thiệp"), chips(UC_THEMES, "theme", true),
+    h("p", { className: "uc-label" }, "Phong cách thiệp"), chips(UC_LAYOUTS, "layout"),
     h("p", { className: "uc-label" }, "Hiệu ứng khi mở thư"), chips(UC_EFFECTS, "effect", true),
+    h("div", { className: "uc-col" },
+      h("p", { className: "uc-label" }, `Hình dán trang trí (đã chọn ${stickers.length}/6)`),
+      h("div", { className: "uc-row" }, UC_STICKERS.map((em) =>
+        h("button", {
+          key: em, type: "button", "aria-pressed": stickers.includes(em),
+          className: "uc-sticker-pick" + (stickers.includes(em) ? " uc-on" : ""), onClick: () => toggleSticker(em),
+        }, em)))),
+    h("div", { className: "uc-col" },
+      h("p", { className: "uc-label" }, "Xem trước thiệp"),
+      h("div", { className: "uc-preview", style: { background: `linear-gradient(135deg,${theme.bg.join(",")})` } },
+        h("div", { className: "uc-preview-card uc-layout-" + layout.id, style: { color: theme.ink } },
+          h(UCStickers, { stickers: d.stickers }),
+          h("p", { style: { fontSize: 12, fontWeight: 700, opacity: .7, margin: "0 0 8px" } }, `${cat.icon} ${cat.name}`),
+          h("h3", null, d.greeting.trim() || "Lời đề trên thiệp của bạn"),
+          h("p", { className: "uc-preview-msg" }, d.message.trim() || "Nội dung thư sẽ hiện ở đây khi người nhận mở hộp...")))),
     h("div", { className: "uc-box uc-col" },
       toggle("lockOn", `Câu hỏi mở khoá (+${Kt(UC_PRICE.lock)})`, "Trả lời đúng thì mở được ngay. Không trả lời thì chờ đến ngày mở."),
       d.lockOn && h("input", { className: Vt, maxLength: 200, value: d.lockQuestion, "aria-label": "Câu hỏi", placeholder: "Tên quán bún chả hai đứa ăn lần đầu là gì?", onChange: (e) => set("lockQuestion", e.target.value) }),
@@ -8092,9 +8153,11 @@ function UCLetter({ token }) {
               h("button", { type: "submit", disabled: busy, className: "btn-glow", style: { padding: "12px" } }, "Mở khoá")),
             msg && h("p", { role: "alert", className: "uc-error" }, msg)));
   }
+  const layout = ucFind(UC_LAYOUTS, info && info.layout);
   return h("div", { className: "uc-page", style: { background: `linear-gradient(135deg,${t.bg.join(",")})` } },
     letter && h(UCRain, { effect: info.effect }),
-    h("div", { className: "uc-paper uc-col", style: { color: t.ink } }, body, h("div", null, back)));
+    h("div", { className: "uc-paper uc-col uc-layout-" + layout.id, style: { color: t.ink } },
+      info && h(UCStickers, { stickers: info.stickers }), body, h("div", null, back)));
 }
 
 /* ---------- Kho kỷ niệm ---------- */

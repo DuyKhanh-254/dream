@@ -31,6 +31,8 @@ create table if not exists public.memory_capsules (
   effect            text,
   greeting          text,
   qr_card           boolean not null default false,
+  layout            text default 'cute',
+  stickers          text[],
   lock_question     text,
   answer_hash       text,
   share_token       text unique,
@@ -94,7 +96,8 @@ as $$
 declare
   r record;
 begin
-  select tracking_code, unlock_date, lock_question, physical_delivery, category, theme
+  select tracking_code, unlock_date, lock_question, physical_delivery, category, theme,
+         effect, layout, stickers, sender_name, coalesce(recipient_name, sender_name) as recipient_name
     into r
     from public.memory_capsules
     where share_token = p_token;
@@ -109,7 +112,12 @@ begin
     'locked', r.lock_question is not null,
     'lock_question', r.lock_question,
     'category', r.category,
-    'theme', r.theme
+    'theme', r.theme,
+    'effect', r.effect,
+    'layout', r.layout,
+    'stickers', r.stickers,
+    'sender_name', r.sender_name,
+    'recipient_name', r.recipient_name
   );
 end;
 $$;
