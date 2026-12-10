@@ -42,6 +42,9 @@ window.UCAPSULE_CONFIG = {
 .uc-polaroid{display:inline-block;background:#fff;padding:12px 12px 32px;border-radius:4px;box-shadow:0 14px 28px -10px rgba(0,0,0,.4);transform:rotate(-3deg);margin:4px auto}
 .uc-polaroid img{display:block;width:220px;height:220px;object-fit:cover;border-radius:2px;background:#eee}
 .uc-polaroid span{display:block;text-align:center;margin-top:10px;font-family:Quicksand,sans-serif;font-size:13px;color:#8a7cab}
+.uc-bgchip{padding:6px 12px 6px 6px}
+.uc-bgthumb{width:32px;height:32px;object-fit:cover;border-radius:8px;border:1px solid #0001}
+.uc-preview-card.uc-has-img{background-size:cover;background-position:center}
 .uc-stickers{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
 .uc-stickers span{position:absolute;font-size:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
 .uc-sticker-pick{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid #ddd6fe;background:#fff;font-size:20px;cursor:pointer}
@@ -6506,7 +6509,7 @@ function Sv({ voiceFile: a, mediaFile: r, onVoiceChange: s, onMediaChange: o, er
 } }, v = m || l; return u.jsxs("div", { className: "grid gap-5 md:grid-cols-2", children: [u.jsxs("div", { className: "flex flex-col gap-3 rounded-3xl border border-primary-100 bg-white/70 p-5", children: [u.jsxs("div", { className: "flex items-center gap-2 text-sm font-bold text-ink", children: [u.jsx(Oh, { className: "h-4 w-4 text-primary-600" }), "Tin nhắn thoại"] }), u.jsx(jv, { onRecorded: k => y(k, s) }), u.jsxs("div", { className: "flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-ink-muted", children: [u.jsx("span", { className: "h-px flex-1 bg-primary-100" }), "hoặc", u.jsx("span", { className: "h-px flex-1 bg-primary-100" })] }), u.jsxs("button", { type: "button", onClick: () => d.current?.click(), className: "flex items-center justify-center gap-2 rounded-2xl border border-dashed border-primary-300 px-4 py-3 text-sm font-semibold text-primary-700 transition hover:bg-primary-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200", children: [u.jsx(Dd, { className: "h-4 w-4" }), "Tải lên tệp âm thanh"] }), u.jsx("input", { ref: d, type: "file", accept: "audio/*", className: "hidden", onChange: k => { y(k.target.files?.[0], s), k.target.value = ""; } }), a && u.jsx(_h, { file: a, onRemove: () => s(null) })] }), u.jsxs("div", { className: "flex flex-col gap-3 rounded-3xl border border-primary-100 bg-white/70 p-5", children: [u.jsxs("div", { className: "flex items-center gap-2 text-sm font-bold text-ink", children: [u.jsx(Mm, { className: "h-4 w-4 text-primary-600" }), "Ảnh hoặc video"] }), u.jsxs("button", { type: "button", onClick: () => f.current?.click(), className: "flex flex-1 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-primary-300 px-4 py-8 text-center transition hover:bg-primary-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200", children: [u.jsx(Dd, { className: "h-6 w-6 text-primary-600" }), u.jsx("span", { className: "text-sm font-semibold text-primary-700", children: "Chọn ảnh Polaroid hoặc video" }), u.jsx("span", { className: "text-xs text-ink-muted", children: "Tối đa 100 MB mỗi tệp" })] }), u.jsx("input", { ref: f, type: "file", accept: "image/*,video/*", className: "hidden", onChange: k => { y(k.target.files?.[0], o), k.target.value = ""; } }), r && u.jsx(_h, { file: r, onRemove: () => o(null) })] }), v && u.jsx("p", { className: "text-sm text-rose-600 md:col-span-2", children: v })] }); }
 function vs({ index: a, title: r }) { return u.jsxs("div", { className: "flex items-center gap-3", children: [u.jsx("span", { className: "flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 font-display text-sm font-bold text-primary-700", children: a }), u.jsx("h3", { className: "font-display text-lg font-bold text-ink", children: r })] }); }
 function jh({ selected: a, onClick: r, icon: s, label: o }) { return u.jsxs("button", { type: "button", onClick: r, "aria-pressed": a, className: `flex flex-1 items-center justify-center gap-2 rounded-2xl border px-4 py-3 text-sm font-bold transition focus:outline-none focus-visible:ring-4 focus-visible:ring-primary-200 ${a ? "border-primary-600 bg-primary-600 text-white shadow-glow-violet" : "border-primary-100 bg-white text-ink-soft hover:border-primary-300"}`, children: [u.jsx(s, { className: "h-4 w-4" }), o] }); }
-function bv({ initialPlan: a, initialUnlockDate: r, onSubmit: s }) { const [o, l] = F.useState({ plan: a, senderName: "", senderEmail: "", senderPhone: "", isSelfRecipient: !0, recipientName: "", recipientEmail: "", recipientPhone: "", physicalDelivery: !1, deliveryAddress: "", unlockDate: r, message: "", voiceFile: null, mediaFile: null, category: "friend", theme: "galaxy", effect: "confetti", lockOn: !1, lockQuestion: "", lockAnswer: "", qrCard: !1, greeting: "", layout: "cute", stickers: [] }), [d, f] = F.useState(null), [m, g] = F.useState(!1), y = (C, T) => { l(R => ({ ...R, [C]: T })), f(null); }, v = Hn(o.plan), k = o.plan === "eternal", E = async (C) => { C.preventDefault(); const T = { ...o, physicalDelivery: k && o.physicalDelivery }, R = $y(T) || ucValidate(T); if (R) {
+function bv({ initialPlan: a, initialUnlockDate: r, onSubmit: s }) { const [o, l] = F.useState({ plan: a, senderName: "", senderEmail: "", senderPhone: "", isSelfRecipient: !0, recipientName: "", recipientEmail: "", recipientPhone: "", physicalDelivery: !1, deliveryAddress: "", unlockDate: r, message: "", voiceFile: null, mediaFile: null, category: "friend", theme: "galaxy", effect: "confetti", lockOn: !1, lockQuestion: "", lockAnswer: "", qrCard: !1, greeting: "", layout: "cute", stickers: [], cardBg: "none" }), [d, f] = F.useState(null), [m, g] = F.useState(!1), y = (C, T) => { l(R => ({ ...R, [C]: T })), f(null); }, v = Hn(o.plan), k = o.plan === "eternal", E = async (C) => { C.preventDefault(); const T = { ...o, physicalDelivery: k && o.physicalDelivery }, R = $y(T) || ucValidate(T); if (R) {
     f(R);
     return;
 } g(!0); try {
@@ -6552,7 +6555,7 @@ catch (g) {
 finally {
     o(!1);
 } }; return u.jsxs("div", { className: "relative overflow-hidden", children: [u.jsx("div", { "aria-hidden": "true", className: "pointer-events-none absolute inset-0 overflow-hidden", children: f.map(g => u.jsx("span", { className: "absolute top-0 animate-confetti-fall", style: { left: g.left, width: g.size, height: g.size * 1.6, backgroundColor: g.color, animationDelay: g.delay, animationDuration: g.duration, animationIterationCount: 1, animationFillMode: "both", borderRadius: g.round ? "9999px" : "2px" } }, g.id)) }), u.jsxs("div", { className: "relative flex flex-col items-center gap-6 text-center", children: [u.jsx("span", { className: "flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary-500 to-accent-400 text-white shadow-glow animate-glow-pulse", children: u.jsx(Km, { className: "h-9 w-9" }) }), u.jsxs("div", { className: "flex flex-col gap-2", children: [u.jsx("h3", { className: "font-display text-2xl font-bold text-ink sm:text-3xl", children: "Hộp ký ức đã được niêm phong!" }), u.jsx("p", { className: "text-ink-soft", children: "Chúng tôi đã ghi nhận ký ức của bạn. Hãy giữ mã dưới đây để tra cứu." })] }), u.jsxs("div", { className: "w-full rounded-3xl border border-primary-100 bg-gradient-to-b from-white to-primary-50 p-6 shadow-glass", children: [u.jsx("p", { className: "text-xs font-bold uppercase tracking-[0.2em] text-ink-muted", children: "Mã theo dõi niêm phong" }), u.jsxs("p", { className: "mt-2 font-display text-3xl font-bold tracking-wide text-primary-700 sm:text-4xl", children: ["#", a.trackingCode] }), u.jsxs("p", { className: "mt-3 text-sm text-ink-soft", children: ["Mở vào ngày ", u.jsx("span", { className: "font-bold text-ink", children: ot(a.unlockDate) }), " cho ", a.recipientName] })] }), u.jsxs("div", { className: "flex w-full items-start gap-3 rounded-2xl bg-accent-50 px-4 py-3 text-left text-sm text-ink-soft", children: [u.jsx(zm, { className: "mt-0.5 h-5 w-5 shrink-0 text-accent-600" }), u.jsx("p", { children: a.requiresTransfer ? `Sau khi nhận được chuyển khoản, email xác nhận sẽ được gửi tới ${a.senderEmail}.` : `Email xác nhận sẽ được gửi tới ${a.senderEmail}.` })] }), u.jsx(UCShare, { capsule: a }), l && u.jsx("p", { role: "alert", className: "w-full rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700", children: l }), u.jsxs("div", { className: "flex w-full flex-col gap-3 sm:flex-row", children: [u.jsxs("button", { type: "button", onClick: m, disabled: s, className: "btn-glow flex-1 py-3.5", children: [s ? u.jsx(St, { className: "h-5 w-5 animate-spin" }) : u.jsx(El, { className: "h-5 w-5" }), "Tải Thẻ Ký Ức (Digital Polaroid Card)"] }), u.jsx("button", { type: "button", onClick: r, className: "btn-ghost flex-1 py-3.5", children: "Đóng" })] })] })] }); }
-function Nh(a, r) { return { trackingCode: a.trackingCode, recipientName: nf(a.draft), senderEmail: a.draft.senderEmail.trim(), unlockDate: a.draft.unlockDate, planName: Hn(a.draft.plan).name, requiresTransfer: r, token: a.token, recipient: nf(a.draft), category: a.draft.category, theme: a.draft.theme, greeting: a.draft.greeting.trim(), qrCard: a.draft.qrCard, locked: a.draft.lockOn, layout: a.draft.layout, stickers: a.draft.stickers }; }
+function Nh(a, r) { return { trackingCode: a.trackingCode, recipientName: nf(a.draft), senderEmail: a.draft.senderEmail.trim(), unlockDate: a.draft.unlockDate, planName: Hn(a.draft.plan).name, requiresTransfer: r, token: a.token, recipient: nf(a.draft), category: a.draft.category, theme: a.draft.theme, greeting: a.draft.greeting.trim(), qrCard: a.draft.qrCard, locked: a.draft.lockOn, layout: a.draft.layout, stickers: a.draft.stickers, cardBg: a.draft.cardBg }; }
 function Ov() { const [a, r] = F.useState(!1), [s, o] = F.useState({ plan: "youth", unlockDate: ph() }), [l, d] = F.useState(null), [f, m] = F.useState(null), g = F.useCallback((T = "youth", R = ph()) => { o({ plan: T, unlockDate: R }), r(!0); }, []), y = F.useCallback(() => r(!1), []), v = F.useCallback(() => d(null), []), k = F.useCallback(() => m(null), []), E = async (T) => { const { trackingCode: R, transferCode: $ } = Ry(), K = { trackingCode: R, transferCode: $, draft: T, price: ucPrice(T), token: ucToken() }; if (K.price > 0) {
     r(!1), d(K);
     return;
@@ -7850,6 +7853,23 @@ const UC_LAYOUTS = [
   { id: "minimal", name: "Tối giản", desc: "Sạch sẽ, không hoa văn" },
 ];
 const UC_STICKERS = ["💗", "✨", "🌸", "🎈", "🌙", "⭐", "🍀", "🎀", "🧸", "🌈", "🕊️", "🎉", "🌻", "🫶", "🦋", "☕"];
+const UC_CARD_BGS = [
+  { id: "none", name: "Không dùng" },
+  { id: "bear", name: "Gấu bông", file: "img/cards/bg-cute-bear.jpg" },
+  { id: "hearts", name: "Trái tim hồng", file: "img/cards/bg-pink-hearts.jpg" },
+  { id: "botanical", name: "Lá cây thanh lịch", file: "img/cards/bg-botanical.jpg" },
+  { id: "wavy", name: "Giấy viền sóng", file: "img/cards/bg-wavy-pink.jpg" },
+  { id: "tulip", name: "Hoa tulip & nơ", file: "img/cards/bg-tulip-bow.jpg" },
+];
+const ucCardBg = (id) => UC_CARD_BGS.find((b) => b.id === id && b.file);
+function ucLoadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
 const UC_STICKER_SPOTS = [
   { top: "4%", left: "5%" }, { top: "4%", right: "5%" },
   { top: "44%", left: "2%" }, { top: "44%", right: "2%" },
@@ -7911,6 +7931,7 @@ async function ucSave(pending, method) {
     category: d.category, theme: d.theme, effect: d.effect, greeting: d.greeting.trim() || null,
     qr_card: d.qrCard, lock_question: d.lockOn ? d.lockQuestion.trim() : null,
     layout: d.layout, stickers: d.stickers && d.stickers.length ? d.stickers : null,
+    card_bg: d.cardBg && d.cardBg !== "none" ? d.cardBg : null,
   };
   const recipient = nf(d);
   if (UC_DEMO) {
@@ -8002,8 +8023,17 @@ async function ucDrawCard(canvas, c) {
     x.fillStyle = `rgba(255,255,255,${0.25 + ((i * 7) % 10) / 20})`;
     x.beginPath(); x.arc((i * 397) % 1080, (i * 631) % 1500, 1 + (i % 4), 0, 7); x.fill();
   }
+  const bgDef = ucCardBg(c.cardBg);
   x.fillStyle = "#fff"; Sh(x, 90, 100, 900, 1300, 48); x.fill();
-  if (c.layout === "cute") { x.save(); x.setLineDash([14, 10]); x.lineWidth = 6; x.strokeStyle = "#ddd6fe"; Sh(x, 90, 100, 900, 1300, 48); x.stroke(); x.restore(); }
+  if (bgDef) {
+    try {
+      const img = await ucLoadImage(bgDef.file);
+      x.save(); Sh(x, 90, 100, 900, 1300, 48); x.clip();
+      const scale = Math.max(900 / img.width, 1300 / img.height), iw = img.width * scale, ih = img.height * scale;
+      x.drawImage(img, 90 + (900 - iw) / 2, 100 + (1300 - ih) / 2, iw, ih);
+      x.restore();
+    } catch {}
+  } else if (c.layout === "cute") { x.save(); x.setLineDash([14, 10]); x.lineWidth = 6; x.strokeStyle = "#ddd6fe"; Sh(x, 90, 100, 900, 1300, 48); x.stroke(); x.restore(); }
   else if (c.layout === "elegant") { x.save(); x.lineWidth = 3; x.strokeStyle = "#e8c88a"; Sh(x, 90, 100, 900, 1300, 48); x.stroke(); x.restore(); }
   if (c.stickers && c.stickers.length) {
     x.save(); x.font = "54px sans-serif"; x.textAlign = "center";
@@ -8056,9 +8086,10 @@ function UCOptions({ draft: d, set }) {
   const chips = (list, key, showPrice) => h("div", { className: "uc-row", role: "radiogroup" }, list.map((it) =>
     h("button", {
       key: it.id, type: "button", role: "radio", "aria-checked": d[key] === it.id,
-      className: "uc-chip" + (d[key] === it.id ? " uc-on" : ""), onClick: () => set(key, it.id),
+      className: "uc-chip" + (it.file ? " uc-bgchip" : "") + (d[key] === it.id ? " uc-on" : ""), onClick: () => set(key, it.id),
     },
       it.bg && h("span", { className: "uc-dot", style: { background: `linear-gradient(135deg,${it.bg.join(",")})` } }),
+      it.file && h("img", { src: it.file, alt: "", className: "uc-bgthumb" }),
       it.icon ? `${it.icon} ` : "", it.name, showPrice && h("small", null, ucMoney(it.price)))));
   const toggle = (key, title, desc) => h("label", { className: "uc-toggle" },
     h("input", { type: "checkbox", checked: d[key], onChange: (e) => set(key, e.target.checked) }),
@@ -8075,6 +8106,7 @@ function UCOptions({ draft: d, set }) {
     h("p", { className: "uc-label" }, "Phân loại kỷ niệm"), chips(UC_CATS, "category"),
     h("p", { className: "uc-label" }, "Giao diện thư và thiệp"), chips(UC_THEMES, "theme", true),
     h("p", { className: "uc-label" }, "Phong cách thiệp"), chips(UC_LAYOUTS, "layout"),
+    h("p", { className: "uc-label" }, "Nền thiệp có khung sẵn"), chips(UC_CARD_BGS, "cardBg"),
     h("p", { className: "uc-label" }, "Hiệu ứng khi mở thư"), chips(UC_EFFECTS, "effect", true),
     h("div", { className: "uc-col" },
       h("p", { className: "uc-label" }, `Hình dán trang trí (đã chọn ${stickers.length}/6)`),
@@ -8086,7 +8118,10 @@ function UCOptions({ draft: d, set }) {
     h("div", { className: "uc-col" },
       h("p", { className: "uc-label" }, "Xem trước thiệp"),
       h("div", { className: "uc-preview", style: { background: `linear-gradient(135deg,${theme.bg.join(",")})` } },
-        h("div", { className: "uc-preview-card uc-layout-" + layout.id, style: { color: theme.ink } },
+        h("div", {
+          className: "uc-preview-card" + (ucCardBg(d.cardBg) ? " uc-has-img" : " uc-layout-" + layout.id),
+          style: ucCardBg(d.cardBg) ? { color: theme.ink, backgroundImage: `url(${ucCardBg(d.cardBg).file})` } : { color: theme.ink },
+        },
           h(UCStickers, { stickers: d.stickers }),
           h("p", { style: { fontSize: 12, fontWeight: 700, opacity: .7, margin: "0 0 8px" } }, `${cat.icon} ${cat.name}`),
           h("h3", null, d.greeting.trim() || "Lời đề trên thiệp của bạn"),
@@ -8161,9 +8196,12 @@ function UCLetter({ token }) {
             msg && h("p", { role: "alert", className: "uc-error" }, msg)));
   }
   const layout = ucFind(UC_LAYOUTS, info && info.layout);
+  const cardBg = ucCardBg(info && info.card_bg);
+  const paperClass = "uc-paper uc-col" + (cardBg ? " uc-has-img" : " uc-layout-" + layout.id);
+  const paperStyle = cardBg ? { color: t.ink, backgroundImage: `url(${cardBg.file})` } : { color: t.ink };
   return h("div", { className: "uc-page", style: { background: `linear-gradient(135deg,${t.bg.join(",")})` } },
     letter && h(UCRain, { effect: info.effect }),
-    h("div", { className: "uc-paper uc-col uc-layout-" + layout.id, style: { color: t.ink } },
+    h("div", { className: paperClass, style: paperStyle },
       info && h(UCStickers, { stickers: info.stickers }), body, h("div", null, back)));
 }
 

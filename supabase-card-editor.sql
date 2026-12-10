@@ -3,9 +3,10 @@
 -- Chạy TOÀN BỘ file này 1 lần trong Supabase Dashboard > SQL Editor
 -- ============================================================
 
--- 1) Thêm cột lưu phong cách thiệp và hình dán đã chọn
+-- 1) Thêm cột lưu phong cách thiệp, hình dán và nền thiệp có khung đã chọn
 alter table public.memory_capsules add column if not exists layout text default 'cute';
 alter table public.memory_capsules add column if not exists stickers text[];
+alter table public.memory_capsules add column if not exists card_bg text;
 
 -- 2) Cập nhật peek_letter để trả về đủ thông tin trang trí thiệp
 --    (bản cũ thiếu sender_name/recipient_name/effect nên trang chờ mở từng
@@ -20,7 +21,7 @@ declare
   r record;
 begin
   select tracking_code, unlock_date, lock_question, physical_delivery, category, theme,
-         effect, layout, stickers, sender_name, coalesce(recipient_name, sender_name) as recipient_name
+         effect, layout, stickers, card_bg, sender_name, coalesce(recipient_name, sender_name) as recipient_name
     into r
     from public.memory_capsules
     where share_token = p_token;
@@ -39,6 +40,7 @@ begin
     'effect', r.effect,
     'layout', r.layout,
     'stickers', r.stickers,
+    'card_bg', r.card_bg,
     'sender_name', r.sender_name,
     'recipient_name', r.recipient_name
   );
