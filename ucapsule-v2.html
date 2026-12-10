@@ -39,11 +39,9 @@ window.UCAPSULE_CONFIG = {
 .uc-paper.uc-layout-elegant{border:1px solid #e8c88a;font-family:'Playfair Display',serif}
 .uc-paper.uc-layout-elegant h1{font-family:'Playfair Display',serif;font-style:italic}
 .uc-paper.uc-layout-minimal{border:1px solid #eee;box-shadow:0 10px 30px -15px #0004}
-.uc-paper.uc-has-bg{background-color:#000}
-.uc-paper.uc-has-bg .uc-message{background:rgba(0,0,0,.4);color:#fff}
-.uc-paper.uc-has-bg .uc-label{color:#fff;opacity:.85}
-.uc-preview-card.uc-has-bg{background-color:#000}
-.uc-preview-card.uc-has-bg .uc-preview-msg{color:#fff;opacity:.9}
+.uc-polaroid{display:inline-block;background:#fff;padding:12px 12px 32px;border-radius:4px;box-shadow:0 14px 28px -10px rgba(0,0,0,.4);transform:rotate(-3deg);margin:4px auto}
+.uc-polaroid img{display:block;width:220px;height:220px;object-fit:cover;border-radius:2px;background:#eee}
+.uc-polaroid span{display:block;text-align:center;margin-top:10px;font-family:Quicksand,sans-serif;font-size:13px;color:#8a7cab}
 .uc-stickers{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
 .uc-stickers span{position:absolute;font-size:30px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
 .uc-sticker-pick{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;border:1px solid #ddd6fe;background:#fff;font-size:20px;cursor:pointer}
@@ -8070,11 +8068,8 @@ function UCOptions({ draft: d, set }) {
     ? set("stickers", stickers.filter((s) => s !== em))
     : stickers.length < 6 && set("stickers", [...stickers, em]);
   const theme = ucFind(UC_THEMES, d.theme), layout = ucFind(UC_LAYOUTS, d.layout), cat = ucFind(UC_CATS, d.category);
-  const bgPhoto = F.useMemo(() => d.mediaFile && d.mediaFile.type.startsWith("image") ? URL.createObjectURL(d.mediaFile) : null, [d.mediaFile]);
-  F.useEffect(() => () => { if (bgPhoto) URL.revokeObjectURL(bgPhoto); }, [bgPhoto]);
-  const previewStyle = bgPhoto
-    ? { color: "#fff", backgroundImage: `linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.6)),url(${bgPhoto})`, backgroundSize: "cover", backgroundPosition: "center" }
-    : { color: theme.ink };
+  const photo = F.useMemo(() => d.mediaFile && d.mediaFile.type.startsWith("image") ? URL.createObjectURL(d.mediaFile) : null, [d.mediaFile]);
+  F.useEffect(() => () => { if (photo) URL.revokeObjectURL(photo); }, [photo]);
   return h("section", { className: "uc-col" },
     h(vs, { index: 6, title: "Cá nhân hoá" }),
     h("p", { className: "uc-label" }, "Phân loại kỷ niệm"), chips(UC_CATS, "category"),
@@ -8091,10 +8086,11 @@ function UCOptions({ draft: d, set }) {
     h("div", { className: "uc-col" },
       h("p", { className: "uc-label" }, "Xem trước thiệp"),
       h("div", { className: "uc-preview", style: { background: `linear-gradient(135deg,${theme.bg.join(",")})` } },
-        h("div", { className: "uc-preview-card uc-layout-" + layout.id + (bgPhoto ? " uc-has-bg" : ""), style: previewStyle },
+        h("div", { className: "uc-preview-card uc-layout-" + layout.id, style: { color: theme.ink } },
           h(UCStickers, { stickers: d.stickers }),
           h("p", { style: { fontSize: 12, fontWeight: 700, opacity: .7, margin: "0 0 8px" } }, `${cat.icon} ${cat.name}`),
           h("h3", null, d.greeting.trim() || "Lời đề trên thiệp của bạn"),
+          photo && h("div", { className: "uc-polaroid" }, h("img", { src: photo, alt: "Ảnh kỷ niệm" }), h("span", null, "📷")),
           h("p", { className: "uc-preview-msg" }, d.message.trim() || "Nội dung thư sẽ hiện ở đây khi người nhận mở hộp...")))),
     h("div", { className: "uc-box uc-col" },
       toggle("lockOn", `Câu hỏi mở khoá (+${Kt(UC_PRICE.lock)})`, "Trả lời đúng thì mở được ngay. Không trả lời thì chờ đến ngày mở."),
@@ -8151,6 +8147,7 @@ function UCLetter({ token }) {
       h("p", null, `Từ ${info.sender_name}`),
       letter
         ? h(F.Fragment, null,
+            letter.mediaUrl && !letter.mediaIsVideo && h("div", { className: "uc-polaroid" }, h("img", { src: letter.mediaUrl, alt: "Ảnh kỷ niệm" }), h("span", null, "📷")),
             letter.message && h("p", { className: "uc-message" }, letter.message),
             letter.voiceUrl && h("audio", { controls: true, src: letter.voiceUrl }),
             letter.mediaUrl && letter.mediaIsVideo && h("video", { src: letter.mediaUrl, controls: true, alt: "Ảnh kỷ niệm", className: "uc-media" }))
@@ -8164,13 +8161,9 @@ function UCLetter({ token }) {
             msg && h("p", { role: "alert", className: "uc-error" }, msg)));
   }
   const layout = ucFind(UC_LAYOUTS, info && info.layout);
-  const bgPhoto = letter && letter.mediaUrl && !letter.mediaIsVideo ? letter.mediaUrl : null;
-  const paperStyle = bgPhoto
-    ? { color: "#fff", backgroundImage: `linear-gradient(180deg,rgba(20,10,40,.35),rgba(20,10,40,.8)),url(${bgPhoto})`, backgroundSize: "cover", backgroundPosition: "center" }
-    : { color: t.ink };
   return h("div", { className: "uc-page", style: { background: `linear-gradient(135deg,${t.bg.join(",")})` } },
     letter && h(UCRain, { effect: info.effect }),
-    h("div", { className: "uc-paper uc-col uc-layout-" + layout.id + (bgPhoto ? " uc-has-bg" : ""), style: paperStyle },
+    h("div", { className: "uc-paper uc-col uc-layout-" + layout.id, style: { color: t.ink } },
       info && h(UCStickers, { stickers: info.stickers }), body, h("div", null, back)));
 }
 
