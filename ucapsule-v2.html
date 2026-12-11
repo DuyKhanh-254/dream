@@ -6332,7 +6332,7 @@ function Ay() { if (typeof window < "u" || typeof process > "u")
     return !1; const a = process.version; if (a == null)
     return !1; const r = a.match(/^v(\d+)\./); return r ? parseInt(r[1], 10) <= 18 : !1; }
 Ay() && console.warn("⚠️  Node.js 18 and below are deprecated and will no longer be supported in future versions of @supabase/supabase-js. Please upgrade to Node.js 20 or later. For more information, visit: https://github.com/orgs/supabase/discussions/37217");
-const He = Oy(window.UCAPSULE_CONFIG.supabaseUrl || "https://demo.invalid", window.UCAPSULE_CONFIG.supabaseKey || "demo"), Gi = { bankCode: "VCB", accountNumber: "0123456789", accountName: "CONG TY U-CAPSULE", bankName: "Vietcombank" }, hh = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, fh = /^(\+84|0)\d{8,10}$/;
+const He = Oy(window.UCAPSULE_CONFIG.supabaseUrl || "https://demo.invalid", window.UCAPSULE_CONFIG.supabaseKey || "demo"), Gi = { bankCode: "970407", accountNumber: "19075754486016", accountName: "NGUYEN PHUONG ANH", bankName: "Techcombank" }, hh = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, fh = /^(\+84|0)\d{8,10}$/;
 function Kt(a) { return a === 0 ? "0đ" : `${a.toLocaleString("vi-VN")}đ`; }
 function Hn(a) { const r = Xi.find(s => s.id === a); if (!r)
     throw new Error(`Unknown plan: ${a}`); return r; }
